@@ -92,7 +92,7 @@ flowchart LR
 1. **Clonar el repositorio:**
 
 ```bash
-git clone https://github.com/RajeZ0/cv-tailor.git
+git clone https://github.com/RajeZ0/BiMo.git
 cd cv-tailor
 ```
 
