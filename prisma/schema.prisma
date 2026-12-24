@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model MasterProfile {
+  id          String   @id @default("default")
+  profileJson String
+  photoPath   String?
+  isEnriched  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model BaseDocument {
+  id            String   @id @default(cuid())
+  fileName      String
+  fileType      String   // "pdf" | "docx" | "text"
+  extractedText String
+  extractedPhoto String? // Ruta local /uploads/... si contenía foto
+  createdAt     DateTime @default(now())
+}
+
+model VacancyApplication {
+  id                   String   @id @default(cuid())
+  company              String
+  roleTitle            String
+  vacancyUrl           String?
+  vacancyDescription   String
+  matchScore           Int?
+  analysisJson         String?
+  fitAnswersJson       String?
+  generatedCvJson      String?
+  applicationGuideJson String?
+  chatHistoryJson      String?   // Historial de preguntas y respuestas de la vacante
+  interviewPrepJson    String?   // Kit de estudio y guía de entrevista basado en el CV enviado
+  includePhoto         Boolean   @default(true)
+  photoSize            String    @default("md") // "sm" | "md" | "lg"
+  photoLayoutJson      String?   // { placement, x, y, width, height, shape, objectPosY, border }
+  layoutDensity        String    @default("standard") // "compact" | "standard"
+  status               String    @default("analyzed") // "analyzed" | "generated"
+  // Seguimiento de postulaciones (Application Tracker)
+  applied              Boolean   @default(false)
+  appliedAt            DateTime?
+  receivedResponse     Boolean   @default(false)
+  gotInterview         Boolean   @default(false)
+  interviewStage       String?
+  applicationOutcome   String    @default("pendiente") // "pendiente" | "en_revision" | "entrevista" | "prueba_tecnica" | "oferta" | "rechazada" | "sin_respuesta"
+  trackingNotes        String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}

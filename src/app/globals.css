@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #f8f9fa;
+    color: #09090b;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Editable CV inline styling on screen */
+.cv-editable {
+  outline: none;
+  border-radius: 2px;
+  transition: background-color 120ms ease;
+}
+
+.cv-editable:hover {
+  background-color: rgba(24, 24, 27, 0.04);
+}
+
+.cv-editable:focus {
+  background-color: rgba(24, 24, 27, 0.06);
+  box-shadow: inset 0 0 0 1px #71717a;
+}
+
+/* Exact US Letter sheet: 8.5in x 11in === 816px x 1056px (CSS standard 96px/in) */
+.cv-sheet {
+  width: 816px;
+  min-height: 1056px;
+  background: #ffffff;
+  color: #000000;
+  font-family: Arial, Helvetica, Calibri, "Liberation Sans", sans-serif;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* 1:1 WYSIWYG ATS PDF export: @page margin 0 so .cv-sheet keeps exact same box, padding & photo coords */
+@page {
+  size: 8.5in 11in;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 816px !important;
+    height: 1056px !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    width: 816px !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  /* Keep exact 816px x 1056px dimensions and exact screen padding so text + photo match pixel-for-pixel */
+  .cv-sheet {
+    width: 816px !important;
+    height: 1056px !important;
+    min-height: 1056px !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .cv-editable:hover,
+  .cv-editable:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
